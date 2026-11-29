@@ -9,11 +9,18 @@
   <button class="btn btn-light" type="submit">Cari</button>
 </form>
 <div class="tabel"><table>
-  <tr><th>NIP</th><th>Nama</th><th>Email</th><th>Akun</th></tr>
+  <tr><th>NIP</th><th>Nama</th><th>Email</th><th>Akun</th><th>Aksi</th></tr>
   {{range .Dosen}}
   <tr><td>{{.NIP}}</td><td>{{.Name}}</td><td class="kecil">{{if .Email}}{{.Email}}{{else}}—{{end}}</td>
-    <td>{{if .UserID}}Sudah memiliki akun{{else}}Belum memiliki akun{{end}}</td></tr>
-  {{else}}<tr><td colspan="4" class="redup">Tidak ada data.</td></tr>{{end}}
+    <td>{{if .UserID}}Sudah memiliki akun{{else}}Belum memiliki akun{{end}}</td>
+    <td>
+      <a class="btn btn-sm btn-light" href="/admin/dosen/{{.ID}}/ubah">Ubah</a>
+      <form method="post" action="/admin/dosen/{{.ID}}/hapus" class="inline" data-confirm="Hapus dosen {{.Name}}? Tindakan ini tidak bisa dibatalkan.">
+        {{template "csrf" $}}
+        <button class="btn btn-sm btn-merah" type="submit">Hapus</button>
+      </form>
+    </td></tr>
+  {{else}}<tr><td colspan="5" class="redup">Tidak ada data.</td></tr>{{end}}
 </table></div>
 {{end}}
-{{end}}``
+{{end}}

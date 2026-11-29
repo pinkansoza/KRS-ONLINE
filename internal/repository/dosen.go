@@ -72,3 +72,25 @@ func (r *LecturerRepo) Tambah(ctx context.Context, l model.Lecturer) (int, error
 	id, err := res.LastInsertId()
 	return int(id), err
 }
+func (r *LecturerRepo) Ubah(ctx context.Context, l model.Lecturer) error {
+	_, err := r.DB.ExecContext(ctx,
+		"UPDATE lecturers SET nip = ?, name = ? WHERE id = ?", l.NIP, l.Name, l.ID)
+	if errDuplikat(err) {
+		return model.ErrDuplikat
+	}
+	if err != nil {
+		return fmt.Errorf("ubah dosen: %w", err)
+	}
+	return nil
+}
+
+func (r *LecturerRepo) Hapus(ctx context.Context, id int) error {
+	_, err := r.DB.ExecContext(ctx, "DELETE FROM lecturers WHERE id = ?", id)
+	if errDipakai(err) {
+		return model.ErrDipakai
+	}
+	if err != nil {
+		return fmt.Errorf("hapus dosen: %w", err)
+	}
+	return nil
+}

@@ -11,53 +11,31 @@
   <button class="btn btn-light" type="submit">Tampilkan</button>
 </form>
 
-{{with .Impor}}
-<div class="alert {{if .Gagal}}kuning{{else}}ok{{end}}">
-  Impor selesai: <b>{{.Berhasil}}</b> baris tersimpan{{if .Gagal}}, <b>{{len .Gagal}}</b> baris gagal:{{end}}
-  {{if .Gagal}}<ul>{{range .Gagal}}<li>{{.}}</li>{{end}}</ul>{{end}}
-</div>
-{{end}}
-
-<div class="grid-2">
-  <div class="kartu">
-    <h2>Simpan nilai</h2>
-    <form method="post" action="/admin/nilai">
-      {{template "csrf" $}}
-      <div class="form-group"><label for="student_id">Mahasiswa</label>
-        <select id="student_id" name="student_id"><option value="0">— pilih —</option>
-          {{range .Mhs}}<option value="{{.ID}}" {{if or (eq .ID $.Data.Dipilih.ID) (eq .ID $.Data.Form.StudentID)}}selected{{end}}>{{.NIM}} · {{.Name}}</option>{{end}}</select>
-        {{with index $e "student"}}<span class="err">{{.}}</span>{{end}}</div>
-      <div class="form-group"><label for="course_id">Mata kuliah</label>
-        <select id="course_id" name="course_id"><option value="0">— pilih —</option>
-          {{range .MK}}<option value="{{.ID}}" {{if eq .ID $.Data.Form.CourseID}}selected{{end}}>{{.Code}} {{.Name}} ({{.CurriculumName}})</option>{{end}}</select>
-        {{with index $e "course"}}<span class="err">{{.}}</span>{{end}}</div>
-      <div class="baris">
-        <div class="form-group"><label for="semester_id">Semester</label>
-          <select id="semester_id" name="semester_id"><option value="0">— pilih —</option>
-            {{range .Semester}}<option value="{{.ID}}" {{if eq .ID $.Data.Form.SemesterID}}selected{{end}}>{{.Label}}</option>{{end}}</select>
-          {{with index $e "semester"}}<span class="err">{{.}}</span>{{end}}</div>
-        <div class="form-group"><label for="letter">Nilai</label>
-          <select id="letter" name="letter"><option value="">—</option>
-            {{range .Skala}}<option value="{{.Letter}}" {{if eq .Letter $.Data.Form.Letter}}selected{{end}}>{{.Letter}} ({{koma .Point}})</option>{{end}}</select>
-          {{with index $e "letter"}}<span class="err">{{.}}</span>{{end}}</div>
-      </div>
-      <p class="redup kecil">Jika mahasiswa sudah punya nilai MK tersebut di semester yang sama, nilainya diperbarui.</p>
-      <button class="btn" type="submit">Simpan nilai</button>
-    </form>
-  </div>
-
-  <div class="kartu">
-    <h2>Impor CSV</h2>
-    {{/* form upload file wajib memakai enctype multipart/form-data */}}
-    <form method="post" action="/admin/nilai/impor" enctype="multipart/form-data">
-      {{template "csrf" $}}
-      <div class="form-group"><label for="file">File CSV</label><input type="file" id="file" name="file" accept=".csv,text/csv" required></div>
-      <button class="btn btn-light" type="submit">Impor</button>
-    </form>
-    <p class="redup kecil">Format kolom (baris header opsional):</p>
-    <pre class="kecil">nim,kode_mk,tahun_ajaran,term,nilai
-2404130001,IF502,2025/2026,GENAP,A</pre>
-  </div>
+<div class="kartu">
+  <h2>Simpan nilai</h2>
+  <form method="post" action="/admin/nilai">
+    {{template "csrf" $}}
+    <div class="form-group"><label for="student_id">Mahasiswa</label>
+      <select id="student_id" name="student_id"><option value="0">— pilih —</option>
+        {{range .Mhs}}<option value="{{.ID}}" {{if or (eq .ID $.Data.Dipilih.ID) (eq .ID $.Data.Form.StudentID)}}selected{{end}}>{{.NIM}} · {{.Name}}</option>{{end}}</select>
+      {{with index $e "student"}}<span class="err">{{.}}</span>{{end}}</div>
+    <div class="form-group"><label for="course_id">Mata kuliah</label>
+      <select id="course_id" name="course_id"><option value="0">— pilih —</option>
+        {{range .MK}}<option value="{{.ID}}" {{if eq .ID $.Data.Form.CourseID}}selected{{end}}>{{.Code}} {{.Name}} ({{.CurriculumName}})</option>{{end}}</select>
+      {{with index $e "course"}}<span class="err">{{.}}</span>{{end}}</div>
+    <div class="baris">
+      <div class="form-group"><label for="semester_id">Semester</label>
+        <select id="semester_id" name="semester_id"><option value="0">— pilih —</option>
+          {{range .Semester}}<option value="{{.ID}}" {{if eq .ID $.Data.Form.SemesterID}}selected{{end}}>{{.Label}}</option>{{end}}</select>
+        {{with index $e "semester"}}<span class="err">{{.}}</span>{{end}}</div>
+      <div class="form-group"><label for="letter">Nilai</label>
+        <select id="letter" name="letter"><option value="">—</option>
+          {{range .Skala}}<option value="{{.Letter}}" {{if eq .Letter $.Data.Form.Letter}}selected{{end}}>{{.Letter}} ({{koma .Point}})</option>{{end}}</select>
+        {{with index $e "letter"}}<span class="err">{{.}}</span>{{end}}</div>
+    </div>
+    <p class="redup kecil">Jika mahasiswa sudah punya nilai MK tersebut di semester yang sama, nilainya diperbarui.</p>
+    <button class="btn" type="submit">Simpan nilai</button>
+  </form>
 </div>
 
 {{if .Dipilih.ID}}

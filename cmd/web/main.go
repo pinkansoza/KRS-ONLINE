@@ -129,11 +129,13 @@ func main() {
 	privat.Handle("GET /admin/dosen", A(admin.DaftarDosen))
 	privat.Handle("GET /admin/dosen/baru", A(admin.FormDosenBaru))
 	privat.Handle("POST /admin/dosen", A(admin.SimpanDosen))
+	privat.Handle("GET /admin/dosen/{id}/ubah", A(admin.FormDosenUbah))
+	privat.Handle("POST /admin/dosen/{id}", A(admin.UbahDosen))
+	privat.Handle("POST /admin/dosen/{id}/hapus", A(admin.HapusDosen))
 
 	privat.Handle("GET /admin/nilai", A(admin.Nilai))
 	privat.Handle("POST /admin/nilai", A(admin.SimpanNilai))
 	privat.Handle("POST /admin/nilai/{id}/hapus", A(admin.HapusNilai))
-	privat.Handle("POST /admin/nilai/impor", A(admin.ImporNilai))
 
 	privat.Handle("GET /admin/rekap", A(admin.Rekap))
 	privat.Handle("GET /admin/rekap.json", A(admin.RekapJSON))

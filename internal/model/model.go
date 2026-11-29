@@ -11,6 +11,7 @@ var (
 	ErrEmailTerpakai = errors.New("email sudah terdaftar")
 	ErrDuplikat      = errors.New("data sudah ada")
 	ErrTerlarang     = errors.New("tidak berhak mengakses data ini")
+	ErrDipakai       = errors.New("data masih dipakai data lain")
 )
 
 const (

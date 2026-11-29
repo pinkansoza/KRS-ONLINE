@@ -63,6 +63,20 @@ func (r *UserRepo) UbahEmail(ctx context.Context, id int, email string) error {
 	return err
 }
 
+func (r *UserRepo) Hapus(ctx context.Context, id int) error {
+	if _, err := r.DB.ExecContext(ctx, "DELETE FROM notifications WHERE user_id = ?", id); err != nil {
+		return fmt.Errorf("hapus notifikasi: %w", err)
+	}
+	_, err := r.DB.ExecContext(ctx, "DELETE FROM users WHERE id = ?", id)
+	if errDipakai(err) {
+		return model.ErrDipakai
+	}
+	if err != nil {
+		return fmt.Errorf("hapus user: %w", err)
+	}
+	return nil
+}
+
 func (r *UserRepo) SetAktif(ctx context.Context, id int, aktif bool) error {
 	_, err := r.DB.ExecContext(ctx, "UPDATE users SET is_active = ? WHERE id = ?", aktif, id)
 	return err
